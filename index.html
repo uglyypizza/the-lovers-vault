@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INITIALIZING BIRTHDAY_QUEST.EXE...</title>
+    <style>
+        body { background-color: #0d0208; color: #00ff41; font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; overflow: hidden; }
+        #terminal { width: 100%; max-width: 650px; height: 420px; overflow-y: auto; border: 1px solid #00ff41; padding: 20px; background: rgba(0, 0, 0, 0.9); box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); }
+        .input-area { margin-top: 20px; display: flex; width: 100%; max-width: 650px; }
+        input { background: transparent; border: none; border-bottom: 1px solid #00ff41; color: #00ff41; font-family: inherit; font-size: 1.1rem; flex-grow: 1; outline: none; }
+        .line { margin-bottom: 10px; line-height: 1.4; }
+        #cursor { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="output"></div>
+        <span id="cursor">█</span>
+    </div>
+
+    <div class="input-area" id="input-container">
+        <span>>&nbsp;</span>
+        <input type="text" id="user-input" autocomplete="off" autofocus>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+        const input = document.getElementById('user-input');
+        const container = document.getElementById('input-container');
+        
+        // --- DATA DECRYPTION KEYS ---
+        const GIFT_URL = "vault.html"; // <--- CHANGE TO YOUR LINK
+        const DATE_LOCATION = "bus stop"; 
+        const DAYS_COUNT = "847"; 
+        const PASSCODE = "devu"; 
+        // -------------------------------
+
+        let step = 0;
+
+        async function typeLine(text, delay = 30) {
+            const line = document.createElement('div');
+            line.className = 'line';
+            output.appendChild(line);
+            for (let i = 0; i < text.length; i++) {
+                line.textContent += text[i];
+                await new Promise(r => setTimeout(r, delay));
+                output.scrollTop = output.scrollHeight;
+            }
+        }
+
+        async function init() {
+            await typeLine("========================================");
+            await typeLine("INITIALIZING BIRTHDAY_QUEST.EXE...");
+            await typeLine("========================================");
+            await new Promise(r => setTimeout(r, 800));
+            await typeLine("\nWelcome, Hero. Today is a day of great significance.");
+            await typeLine("To claim your SECURE ASSET, you must prove your worth.");
+            await typeLine("\n[LEVEL 1] Where did we have our very first date?");
+        }
+
+        input.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter') {
+                const val = input.value.toLowerCase().trim();
+                input.value = '';
+                await typeLine("> " + val, 10);
+                
+                if (step === 0) {
+                    if (val.includes(DATE_LOCATION)) {
+                        await typeLine("Correct. The archives are intact.");
+                        step++;
+                        await typeLine("\n[LEVEL 2] WARNING: BIRTHDAY FIREWALL DETECTED!");
+                        await typeLine("Decrypting security layer... How many days have we been together?");
+                    } else {
+                        await typeLine("Access Denied. Hint: Where it all began...");
+                    }
+                } 
+                else if (step === 1) {
+                    if (val === DAYS_COUNT) {
+                        await typeLine("MATCH CONFIRMED. Calculating chemistry... 100%");
+                        await typeLine("FIREWALL BYPASSED VIA 'CHARM.EXE'. SYSTEMS COMPROMISED.");
+                        step++;
+                        await typeLine("\n[FINAL LEVEL] Enter the secret passcode (your favorite nickname):");
+                    } else {
+                        await typeLine("ERROR: INCORRECT DATA. Hint: It's 800 and something...");
+                    }
+                }
+                else if (step === 2) {
+                    if (val === PASSCODE || val === "strawbs") {
+                        container.style.display = 'none';
+                        await typeLine("IDENTITY VERIFIED. ACCESSING ENCRYPTED VAULT...");
+                        await typeLine("[████░░░░░░] 40% - SCRAPING DATA...");
+                        await new Promise(r => setTimeout(r, 600));
+                        await typeLine("[███████░░░] 70% - BYPASSING RETINAL SCAN...");
+                        await new Promise(r => setTimeout(r, 600));
+                        await typeLine("[██████████] 100% - SUCCESS!");
+                        await typeLine("\n****************************************");
+                        await typeLine("QUEST COMPLETE! ENCRYPTED PACKAGE UNLOCKED.");
+                        await typeLine("****************************************");
+                        setTimeout(() => { window.location.href = GIFT_URL; }, 2000);
+                    } else {
+                        await typeLine("Access Denied. Try again, Hero.");
+                    }
+                }
+            }
+        });
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lover's Vault 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #fdf6ec;
+            --parchment: #f5e6cc;
+            --burgundy: #6b1a1a;
+            --wine: #8b2a2a;
+            --gold: #c9974a;
+            --gold-light: #e8c07a;
+            --ink: #2c1810;
+            --ink-light: #4a2c1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        body {
+            background-color: #1a0a0a;
+            background-image:
+                radial-gradient(ellipse at 20% 30%, rgba(107, 26, 26, 0.35) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(107, 26, 26, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(30, 10, 10, 0.8) 0%, transparent 80%);
+            min-height: 100vh;
+            font-family: 'EB Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        /* ── Silhouette background layer ── */
+        .silhouettes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .silhouette {
+            position: absolute;
+            fill: rgba(80, 28, 10, 0.28);
+            opacity: 0;
+            animation: silhouetteFade 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes silhouetteFade {
+            0%   { opacity: 0; }
+            30%  { opacity: 1; }
+            70%  { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* Floating particles */
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            opacity: 0;
+            animation: drift linear infinite;
+        }
+        @keyframes drift {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) translateX(40px) scale(1.5); opacity: 0; }
+        }
+
+        /* Decorative top */
+        .top-ornament {
+            text-align: center;
+            padding: 40px 0 0;
+            position: relative;
+            z-index: 2;
+        }
+        .ornament-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 6px;
+        }
+        .ornament-line::before,
+        .ornament-line::after {
+            content: "";
+            flex: 1;
+            max-width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .ornament-diamond {
+            width: 8px; height: 8px;
+            background: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold-light);
+            font-size: 4.2rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 0 0 60px rgba(201, 151, 74, 0.4), 0 2px 4px rgba(0,0,0,0.5);
+            margin: 8px 0;
+            animation: fadeDown 1.2s ease forwards;
+        }
+
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            color: rgba(232, 192, 122, 0.6);
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            animation: fadeDown 1.4s ease forwards;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid replacement with Flexbox for 3-and-2 layout */
+        .envelope-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; 
+            gap: 40px;
+            max-width: 1020px; /* Constrains width to force wrap after 3 cards */
+            margin: 50px auto 80px;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Ensure cards don't grow to fill space */
+        .card {
+            flex: 0 0 300px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            animation: riseIn 0.8s ease both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-label {
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            color: rgba(232, 192, 122, 0.7);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-align: center;
+            transition: color 0.3s;
+        }
+        .card:hover .card-label { color: var(--gold-light); }
+
+        /* Envelope shape */
+        .envelope {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+        }
+        .card:hover .envelope { transform: translateY(-8px) scale(1.02); }
+
+        .env-body {
+            position: absolute; inset: 0;
+            background: linear-gradient(160deg, #fdf6ec 0%, #f5e6cc 40%, #ebdcb2 100%);
+            border-radius: 4px 4px 6px 6px;
+            overflow: hidden;
+            border: 1px solid rgba(160, 120, 64, 0.1);
+        }
+
+        .env-left, .env-right {
+            position: absolute;
+            bottom: 0;
+            width: 0; height: 0;
+            z-index: 2;
+        }
+        .env-left {
+            left: 0;
+            border-bottom: 100px solid #e0d0b0;
+            border-right: 150px solid transparent;
+        }
+        .env-right {
+            right: 0;
+            border-bottom: 100px solid #e0d0b0;
+            border-left: 150px solid transparent;
+        }
+
+        .env-crease {
+            position: absolute;
+            bottom: 100px;
+            left: 0; right: 0;
+            height: 1px;
+            background: rgba(0,0,0,0.12);
+            z-index: 3;
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 300px; height: 110px;
+            overflow: hidden;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+        .env-flap-inner {
+            width: 0; height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #fdf6ec;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.1));
+        }
+
+        .card.open .env-flap { transform: rotateX(-180deg); }
+
+        /* Wax seal */
+        .wax-seal {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 52px; height: 52px;
+            background: radial-gradient(circle at 40% 35%, #c0352a, #7a1010);
+            border-radius: 50%;
+            z-index: 11;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 3px rgba(255,255,255,0.15);
+            transition: opacity 0.4s, transform 0.4s;
+            border: 2px solid rgba(201, 151, 74, 0.5);
+        }
+        .wax-seal::after {
+            content: "♥";
+            color: rgba(255,255,255,0.85);
+            font-size: 1.3rem;
+        }
+        .card.open .wax-seal { opacity: 0; transform: translate(-50%, -60%) scale(0.7); }
+
+        /* Letter peeking */
+        .env-letter-peek {
+            position: absolute;
+            bottom: 6px; left: 20px; right: 20px;
+            height: 0;
+            background: linear-gradient(to bottom, #fffaf2, #f5e6cc);
+            border-radius: 2px 2px 0 0;
+            z-index: 4;
+            transition: height 0.6s 0.3s ease;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .card.open .env-letter-peek { height: 100px; }
+        .env-letter-peek-lines { padding: 10px 12px; opacity: 0; transition: opacity 0.3s 0.7s; }
+        .card.open .env-letter-peek-lines { opacity: 1; }
+        .peek-line { height: 1px; background: rgba(107,26,26,0.12); margin-bottom: 10px; border-radius: 1px; }
+
+        /* Overlay */
+        .letter-overlay {
+            position: fixed; inset: 0;
+            background: rgba(10, 3, 3, 0.85);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .letter-overlay.visible { display: flex; }
+
+        .letter-wrapper {
+            position: relative;
+            animation: letterReveal 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+        }
+        @keyframes letterReveal {
+            from { opacity: 0; transform: translateY(30px) rotate(-3deg) scale(0.92); }
+            to { opacity: 1; transform: translateY(0) rotate(-0.8deg) scale(1); }
+        }
+
+        .letter-paper {
+            width: min(580px, 90vw);
+            max-height: 82vh;
+            background: var(--parchment);
+            background-image:
+                repeating-linear-gradient(
+                    transparent,
+                    transparent 31px,
+                    rgba(107, 26, 26, 0.1) 31px,
+                    rgba(107, 26, 26, 0.1) 32px
+                );
+            padding: 55px 50px 45px;
+            overflow-y: auto;
+            position: relative;
+            border-radius: 2px;
+            box-shadow:
+                0 50px 100px rgba(0,0,0,0.7),
+                0 0 0 1px rgba(201,151,74,0.2),
+                inset 0 0 60px rgba(107,26,26,0.05);
+        }
+
+        .letter-paper::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 70px;
+            width: 1px; height: 100%;
+            background: rgba(180, 80, 80, 0.2);
+        }
+
+        .letter-paper::-webkit-scrollbar { width: 4px; }
+        .letter-paper::-webkit-scrollbar-thumb { background: rgba(107,26,26,0.3); border-radius: 4px; }
+
+        .close-btn {
+            position: absolute;
+            top: -16px; right: -16px;
+            width: 36px; height: 36px;
+            background: var(--burgundy);
+            border: 1.5px solid var(--gold);
+            color: var(--gold-light);
+            border-radius: 50%;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            z-index: 10;
+        }
+        .close-btn:hover { background: var(--wine); transform: scale(1.1) rotate(90deg); }
+
+        .letter-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.55rem;
+            color: var(--burgundy);
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(107,26,26,0.2);
+            line-height: 1.4;
+            text-align: center;
+        }
+        .letter-title::before { content: "♥ "; font-size: 1.2rem; opacity: 0.8; }
+
+        #letterText {
+            white-space: pre-wrap;
+            font-family: 'EB Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 2rem;
+            color: var(--ink-light);
+            margin-left: 20px;
+        }
+
+        .signature-block {
+            margin-top: 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .signature-seal {
+            width: 44px; height: 44px;
+            background: radial-gradient(circle at 40% 35%, #c0352a, #7a1010);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.1);
+            border: 1.5px solid rgba(201,151,74,0.4);
+            flex-shrink: 0;
+        }
+        .signature-seal::after { content: "♥"; color: rgba(255,255,255,0.8); font-size: 1.1rem; }
+
+        .signature-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--burgundy);
+            text-align: right;
+        }
+        .signature-text small {
+            display: block;
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: rgba(107,26,26,0.5);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Floating Portal Button for Compliment Machine */
+/* Floating Portal Button */
+        .machine-portal {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px; /* Slightly wider to fit the text better */
+            height: 80px;
+            background: linear-gradient(135deg, var(--burgundy), #8b2a2a);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centers items horizontally */
+            justify-content: center; /* Centers items vertically */
+            text-decoration: none;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+.machine-portal:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+        }
+
+        .portal-icon { font-size: 1.8rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+                .portal-label {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.65rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            text-align: center; /* Ensures the text itself is centered */
+            width: 100%; /* Spans the width of the circle to align perfectly */
+            margin-top: 2px;
+        }
+        </style>
+</head>
+<body>
+
+    <div class="silhouettes" id="silhouettes"></div>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="top-ornament">
+        <div class="ornament-line">
+            <div class="ornament-diamond"></div>
+            <span style="color: rgba(201,151,74,0.5); font-size:0.7rem; letter-spacing:6px; font-family:'EB Garamond',serif; font-style:italic;">est. always</span>
+            <div class="ornament-diamond"></div>
+        </div>
+        <h1>The Lover's Vault</h1>
+        <p class="subtitle">sealed with love &nbsp;✦&nbsp;</p>
+        <div class="ornament-line" style="margin-top:10px;">
+            <div class="ornament-diamond"></div>
+        </div>
+    </div>
+
+    <div class="envelope-grid">
+
+        <div class="card" onclick="openLetter('My Favorite Memory of Us', `I think my favorite memory of us is from those first few days…\nwhen we used to go on those random night walks with no plan at all.\njust walking and talking like time didn't matter,\nand somehow everything felt so easy with you.\nand then sitting at that bus stop after…\nstealing kisses when no one was looking,\ntrying not to get caught,\nalmost getting caught 😭\nand then just ending up close to each other…\nlike that's exactly where we were supposed to be.\nnothing about it was fancy or planned,\nbut those were honestly the best days.\nI don't think I'll ever forget how that felt.`, this)">
+            <div class="envelope">
+                <div class="env-body"></div>
+                <div class="env-left"></div><div class="env-right"></div>
+                <div class="env-crease"></div>
+                <div class="env-letter-peek"><div class="env-letter-peek-lines"><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div></div></div>
+                <div class="wax-seal"></div>
+                <div class="env-flap"><div class="env-flap-inner"></div></div>
+            </div>
+            <div class="card-label">My Favorite Memory of Us</div>
+        </div>
+
+        <div class="card" onclick="openLetter('The Versions of You I Love the Most', `I love all the different versions of you,\nthe version of you when you're laughing like crazy\nand literally nothing else matters in that moment.\nthe quiet version of you,\nwhen you're just sitting there thinking and don't even realize how cutu you look.\nthe version of you when you're talking about something you care about…\nthe way your eyes change a little and suddenly you seem so smart and so sexy.\nand then there's my favorite —\nthe sleepiest head in the world version of you \nthe one who can never get enough sleep…😭\nmy cutu sleepyhead<33\neven the tired, slightly irritated, low-energy version of you…\nI love that too.\nbecause all of them are still you.\nand every version of you is just my favorite hehe.`, this)">
+            <div class="envelope">
+                <div class="env-body"></div>
+                <div class="env-left"></div><div class="env-right"></div>
+                <div class="env-crease"></div>
+                <div class="env-letter-peek"><div class="env-letter-peek-lines"><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div></div></div>
+                <div class="wax-seal"></div>
+                <div class="env-flap"><div class="env-flap-inner"></div></div>
+            </div>
+            <div class="card-label">The Versions of You I Love the Most</div>
+        </div>
+
+        <div class="card" onclick="openLetter('All The Little Things That Make You, You', `It's not the big things that make me love you.\nit's all the small, random things you probably don't even notice.\nthe way you say certain words.\nthe way you react to things.\nthe way you sometimes act serious… but you're not actually serious 😭\nyour habits, your little quirks, the way your mind works…\nall of it, all of you.\nthere's nothing forced about you.\nyou don't try too hard,\nyou don't pretend to be something else.\n\nyou're just… the way you are.\n\nand I think that's why everything about you feels so real,\nlike it couldn't be anyone else.\n\nI really love you… my loml ❤️`, this)">
+            <div class="envelope">
+                <div class="env-body"></div>
+                <div class="env-left"></div><div class="env-right"></div>
+                <div class="env-crease"></div>
+                <div class="env-letter-peek"><div class="env-letter-peek-lines"><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div></div></div>
+                <div class="wax-seal"></div>
+                <div class="env-flap"><div class="env-flap-inner"></div></div>
+            </div>
+            <div class="card-label">All The Little Things That Make You, You</div>
+        </div>
+
+        <div class="card" onclick="openLetter('The Life I Know You\'re Going To Build', `I don't think you always see it… but I do.\n\nthere's something about you-\nthe way you think, the way you deal with things,\nthe way you keep going even when stuff isn't easy.\n\nI really admire that about you,\nit makes me feel so sure that you're going to build a really good life for yourself.\nnot just in a \"successful\" way…\nbut in a way that actually feels right to you.\nsomething that reflects who you are,\nsomething that's truly yours.\n\nI don't know exactly what it's going to look like…\nbut I know it's going to be something special,\nbecause it's you.\n\nand I'm really, really proud of you, baby ❤️`, this)">
+            <div class="envelope">
+                <div class="env-body"></div>
+                <div class="env-left"></div><div class="env-right"></div>
+                <div class="env-crease"></div>
+                <div class="env-letter-peek"><div class="env-letter-peek-lines"><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div></div></div>
+                <div class="wax-seal"></div>
+                <div class="env-flap"><div class="env-flap-inner"></div></div>
+            </div>
+            <div class="card-label">The Life I Know You're Going To Build</div>
+        </div>
+
+        <div class="card" onclick="openLetter('Our Future', `I keep thinking about our future sometimes…\nand honestly, it just feels like us being the same idiots, just together in real life 😭\nlike annoying each other for no reason,\nfighting over the dumbest things,\nand then acting like we didn't just fight 5 minutes later.\nI can already imagine us laughing too much,\nbeing way too obsessed with each other,\nand probably being that couple everyone gets a little annoyed by 😭💖\nbut I don't even care,\nbecause I know it'll be fun.\nI know it'll feel easy.\nand I know I'll be happy… just because it's with you.\nI can't wait to actually live life with you,\nnot just talk about it.\nall the small things, the random moments, the normal days…\nI want all of it with you. I just really can't wait for a life where I get to love you like this… every day.\n\nmy darling Devu ❤️`, this)">
+            <div class="envelope">
+                <div class="env-body"></div>
+                <div class="env-left"></div><div class="env-right"></div>
+                <div class="env-crease"></div>
+                <div class="env-letter-peek"><div class="env-letter-peek-lines"><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div><div class="peek-line"></div></div></div>
+                <div class="wax-seal"></div>
+                <div class="env-flap"><div class="env-flap-inner"></div></div>
+            </div>
+            <div class="card-label">Our Future</div>
+        </div>
+
+    </div>
+
+    <div class="letter-overlay" id="letterOverlay" onclick="handleOverlayClick(event)">
+        <div class="letter-wrapper">
+            <div class="letter-paper">
+                <button class="close-btn" onclick="closeOverlay()">✕</button>
+                <div class="letter-title" id="letterTitle"></div>
+                <div id="letterText"></div>
+                <div class="signature-block">
+                    <div class="signature-seal"></div>
+                    <div class="signature-text">
+                        Eternally yours, Devu
+                        <small>with all my love ♥</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="compliments.html" class="machine-portal" title="Open the Compliment Machine">
+        <span class="portal-icon">🍬</span>
+        <div class="portal-label">The Machine</div>
+    </a>
+
+    <script>
+        /* ── SVG silhouette definitions ── */
+        function rabbitSitting(size) {
+            const s = size;
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 100 130">
+                <ellipse cx="35" cy="28" rx="9" ry="22" fill="currentColor"/>
+                <ellipse cx="65" cy="28" rx="9" ry="22" fill="currentColor"/>
+                <circle cx="50" cy="58" r="22" fill="currentColor"/>
+                <ellipse cx="50" cy="98" rx="28" ry="26" fill="currentColor"/>
+            </svg>`;
+        }
+
+        function rabbitSide(size) {
+            const s = size;
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s*1.2}" viewBox="0 0 120 140">
+                <ellipse cx="85" cy="22" rx="8" ry="20" fill="currentColor" transform="rotate(-10 85 22)"/>
+                <ellipse cx="72" cy="20" rx="7" ry="19" fill="currentColor" transform="rotate(5 72 20)"/>
+                <circle cx="78" cy="52" r="20" fill="currentColor"/>
+                <ellipse cx="52" cy="90" rx="32" ry="24" fill="currentColor"/>
+                <circle cx="22" cy="98" r="10" fill="currentColor"/>
+                <ellipse cx="68" cy="113" rx="7" ry="12" fill="currentColor"/>
+                <ellipse cx="82" cy="115" rx="7" ry="11" fill="currentColor"/>
+            </svg>`;
+        }
+
+        function catSitting(size) {
+            const s = size;
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s*1.2}" viewBox="0 0 100 120">
+                <polygon points="28,38 20,14 42,30" fill="currentColor"/>
+                <polygon points="72,38 80,14 58,30" fill="currentColor"/>
+                <circle cx="50" cy="46" r="24" fill="currentColor"/>
+                <ellipse cx="50" cy="92" rx="26" ry="24" fill="currentColor"/>
+                <path d="M76,108 Q95,90 88,70 Q82,55 90,50" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        function catLying(size) {
+            const s = size;
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${s*1.8}" height="${s}" viewBox="0 0 180 80">
+                <ellipse cx="82" cy="55" rx="60" ry="20" fill="currentColor"/>
+                <circle cx="148" cy="46" r="20" fill="currentColor"/>
+                <polygon points="138,30 132,12 152,26" fill="currentColor"/>
+                <polygon points="158,28 162,10 170,26" fill="currentColor"/>
+                <path d="M22,52 Q0,38 8,22 Q14,10 24,18" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <ellipse cx="108" cy="72" rx="12" ry="6" fill="currentColor"/>
+                <ellipse cx="132" cy="72" rx="10" ry="6" fill="currentColor"/>
+            </svg>`;
+        }
+
+        function rabbitPeeking(size) {
+            const s = size;
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s*0.7}" viewBox="0 0 100 70">
+                <ellipse cx="32" cy="22" rx="9" ry="20" fill="currentColor"/>
+                <ellipse cx="68" cy="22" rx="9" ry="20" fill="currentColor"/>
+                <circle cx="50" cy="60" r="24" fill="currentColor"/>
+            </svg>`;
+        }
+
+        function catWalking(size) {
+            const s = size;
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${s*1.6}" height="${s}" viewBox="0 0 160 100">
+                <path d="M10,70 Q14,40 28,28 Q36,20 34,10" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <ellipse cx="90" cy="62" rx="52" ry="20" fill="currentColor"/>
+                <circle cx="140" cy="46" r="20" fill="currentColor"/>
+                <polygon points="130,30 125,12 144,27" fill="currentColor"/>
+                <polygon points="150,28 155,11 162,26" fill="currentColor"/>
+                <rect x="52" y="78" width="10" height="20" rx="5" fill="currentColor"/>
+                <rect x="72" y="78" width="10" height="18" rx="5" fill="currentColor"/>
+                <rect x="108" y="78" width="10" height="18" rx="5" fill="currentColor"/>
+                <rect x="126" y="80" width="10" height="16" rx="5" fill="currentColor"/>
+            </svg>`;
+        }
+
+        /* ── Placement data ── */
+        const placements = [
+            { fn: rabbitSitting,  size: 70,  x: 3,   y: 5,   delay: 0,    dur: 8,  rot: -5  },
+            { fn: catSitting,     size: 80,  x: 88,  y: 3,   delay: 1.5,  dur: 9,  rot: 8   },
+            { fn: rabbitSide,     size: 60,  x: 12,  y: 42,  delay: 3,    dur: 10, rot: 0   },
+            { fn: catLying,       size: 55,  x: 72,  y: 30,  delay: 0.8,  dur: 11, rot: -3  },
+            { fn: rabbitPeeking,  size: 65,  x: 48,  y: 1,   delay: 2,    dur: 7,  rot: 2   },
+            { fn: catWalking,     size: 55,  x: 5,   y: 78,  delay: 4,    dur: 12, rot: 0   },
+            { fn: rabbitSitting,  size: 50,  x: 90,  y: 60,  delay: 1,    dur: 9,  rot: 10  },
+            { fn: catSitting,     size: 60,  x: 60,  y: 85,  delay: 3.5,  dur: 8,  rot: -8  },
+            { fn: rabbitSide,     size: 45,  x: 28,  y: 88,  delay: 0.5,  dur: 13, rot: 5   },
+            { fn: catLying,       size: 48,  x: 0,   y: 55,  delay: 2.5,  dur: 10, rot: 0   },
+            { fn: rabbitPeeking,  size: 55,  x: 78,  y: 72,  delay: 1.8,  dur: 8,  rot: -4  },
+            { fn: catWalking,     size: 45,  x: 36,  y: 62,  delay: 5,    dur: 14, rot: 0   },
+            { fn: rabbitSitting,  size: 40,  x: 94,  y: 85,  delay: 2.2,  dur: 9,  rot: 15  },
+            { fn: catSitting,     size: 45,  x: 18,  y: 18,  delay: 6,    dur: 11, rot: -6  },
+            { fn: rabbitPeeking,  size: 58,  x: 55,  y: 48,  delay: 4.5,  dur: 8,  rot: 3   },
+            { fn: catWalking,     size: 50,  x: 62,  y: 10,  delay: 7,    dur: 10, rot: 2   },
+            { fn: rabbitSide,     size: 52,  x: 82,  y: 46,  delay: 3.2,  dur: 12, rot: -2  },
+            { fn: catLying,       size: 42,  x: 42,  y: 20,  delay: 0.3,  dur: 9,  rot: 4   },
+        ];
+
+        const layer = document.getElementById('silhouettes');
+        placements.forEach(p => {
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('silhouette');
+            wrapper.style.cssText = `
+                left: ${p.x}%;
+                top: ${p.y}%;
+                color: rgba(75, 22, 8, 0.22);
+                transform: rotate(${p.rot}deg);
+                animation-delay: ${p.delay}s;
+                animation-duration: ${p.dur}s;
+            `;
+            wrapper.innerHTML = p.fn(p.size);
+            layer.appendChild(wrapper);
+        });
+
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+            p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            p.style.animationDelay = (Math.random() * 15) + 's';
+            container.appendChild(p);
+        }
+
+        const overlay = document.getElementById('letterOverlay');
+        let activeCard = null;
+
+        function openLetter(title, content, cardEl) {
+            activeCard = cardEl;
+            cardEl.classList.add('open');
+            setTimeout(() => {
+                document.getElementById('letterTitle').textContent = title;
+                document.getElementById('letterText').textContent = content;
+                overlay.classList.add('visible');
+            }, 900);
+        }
+
+        function closeOverlay() {
+            overlay.classList.remove('visible');
+            if (activeCard) {
+                activeCard.classList.remove('open');
+                activeCard = null;
+            }
+        }
+
+        function handleOverlayClick(e) {
+            if (e.target === overlay) closeOverlay();
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeOverlay();
+        });
+    </script>
+</body>
+</html>
